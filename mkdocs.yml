@@ -19,6 +19,8 @@ nav:
   - Carnet Chef d’agrès VSAV:
       - Présentation: carnet-vsav/index.md
       - À compléter: carnet-vsav/a-completer.md
+  - Outils divers:
+      - E-Burn – Évaluation des brûlures: outils-divers/e-burn/index.html
   - Ressources:
       - OPE: ressources/ope.md
       - PREPAOPS MENI: ressources/prepaops-meni.md
