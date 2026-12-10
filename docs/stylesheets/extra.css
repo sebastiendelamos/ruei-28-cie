@@ -1,0 +1,3 @@
+:root { --md-primary-fg-color: #17365d; --md-accent-fg-color: #c28b2c; }
+.md-header { background-color: #17365d; }
+.md-typeset h1, .md-typeset h2 { font-weight: 700; }
