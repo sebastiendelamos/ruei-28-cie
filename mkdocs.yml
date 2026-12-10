@@ -1,0 +1,23 @@
+site_name: RUEI 28 CIE
+site_description: Carnet et ressources de la 28e compagnie
+site_url: https://sebastiendelamos.github.io/ruei-28-cie/
+language: fr
+theme:
+  name: material
+  language: fr
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - search.suggest
+    - search.highlight
+plugins:
+  - search
+nav:
+  - Accueil: index.md
+  - Carnet Chef d’agrès VSAV:
+      - Présentation: carnet-vsav/index.md
+      - À compléter: carnet-vsav/a-completer.md
+  - Ressources:
+      - OPE: ressources/ope.md
+      - PREPAOPS MENI: ressources/prepaops-meni.md
+      - PREVENTION: ressources/prevention.md
