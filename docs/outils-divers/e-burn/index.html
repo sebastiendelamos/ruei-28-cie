@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b2c">
+<title>RUEI 28 CIE · Évaluation des brûlures</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131f32;--panel2:#1a2940;--line:#2b3b54;--text:#f4f7fb;--muted:#a8b5c8;--accent:#f59e0b;--red:#ef4444;--blue:#60a5fa}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#111d30,#080e18 65%);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:980px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-items:center;gap:12px;margin-bottom:20px}.mark{width:44px;height:44px;border-radius:13px;background:#9a3412;display:grid;place-items:center;font-size:23px}.eyebrow{color:#fbbf24;font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.top h1{font-size:clamp(23px,5vw,34px);margin:2px 0 0}.intro{color:var(--muted);margin:0 0 20px}
+.notice{border:1px solid #92400e;background:#42200666;border-radius:14px;padding:13px 15px;margin:16px 0;color:#fde68a;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.panel{background:#131f32eF;border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 12px 30px #0003}.panel h2{font-size:17px;margin:0 0 13px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;color:var(--muted);font-size:13px;margin:0 0 6px}.field input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0b1423;color:white;font:inherit}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:12px}.view{background:#0b1423;border:1px solid var(--line);border-radius:14px;padding:12px}.view h3{text-align:center;margin:0 0 10px;font-size:14px;color:#cbd5e1}.human{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:repeat(4,auto);gap:6px;max-width:260px;margin:auto}.zone{border:1px solid #465872;background:#1a2940;color:#e5edf8;border-radius:9px;min-height:44px;padding:7px 4px;font-size:12px;font-weight:650;cursor:pointer;touch-action:manipulation}.zone small{display:block;color:#a8b5c8;font-size:10px;font-weight:500}.zone.on{background:#7f1d1d;border-color:#fb7185;color:#fff;box-shadow:inset 0 0 0 1px #fb7185}.head{grid-column:2}.armL{grid-column:1;grid-row:2}.torso{grid-column:2;grid-row:2 / span 2}.armR{grid-column:3;grid-row:2}.legL{grid-column:1;grid-row:4}.legR{grid-column:3;grid-row:4}.perineum{grid-column:2;grid-row:4}.zone.torso{min-height:94px}.legend{font-size:12px;color:var(--muted);margin:12px 0 0;text-align:center}.result{display:flex;align-items:center;justify-content:space-between;gap:12px}.big{font-size:42px;font-weight:850;letter-spacing:-.04em}.big span{font-size:19px;color:var(--muted)}.pill{font-size:12px;background:#24344b;padding:6px 9px;border-radius:999px;color:#dbeafe}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.btn{border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:#1a2940;color:white;font:inherit;cursor:pointer}.btn.primary{background:#9a3412;border-color:#c2410c}.btn:active,.zone:active{transform:scale(.98)}.summary{color:var(--muted);font-size:14px;margin-top:10px}.footer{color:#8291a7;font-size:12px;margin-top:20px}.hidden{display:none}
+@media(max-width:680px){main{padding:16px 12px 36px}.grid{grid-template-columns:1fr}.views{gap:8px}.view{padding:8px 5px}.zone{font-size:11px;min-height:46px}.big{font-size:38px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="mark">✚</div><div><div class="eyebrow">RUEI · 28 CIE</div><h1>Évaluation des brûlures</h1></div></header>
+<p class="intro">Outil de repérage des zones brûlées et d’estimation de la surface corporelle selon la règle de Wallace.</p>
+<div class="notice"><strong>Outil pédagogique — non validé pour une décision médicale.</strong><br>La règle de Wallace est une estimation, principalement adaptée à l’adulte. Chez l’enfant, utiliser une méthode pédiatrique validée (ex. Lund et Browder) et les protocoles en vigueur. Ne pas retarder l’alerte ni la prise en charge.</div>
+<div class="grid">
+<section class="panel"><h2>1 · Patient</h2><div class="fields">
+<div class="field"><label for="age">Âge (années)</label><input id="age" type="number" min="0" max="120" inputmode="numeric" placeholder="Ex. 35"></div>
+<div class="field"><label for="weight">Poids (kg) — facultatif</label><input id="weight" type="number" min="0" max="400" step=".1" inputmode="decimal" placeholder="Ex. 75"></div>
+</div><p class="summary" id="ageNote">Renseigner l’âge pour afficher l’avertissement adapté.</p></section>
+<section class="panel"><h2>2 · Surface brûlée estimée</h2><div class="result"><div><div class="eyebrow">SCB sélectionnée</div><div class="big" id="total">0 <span>%</span></div></div><div class="pill">Règle de Wallace</div></div><p class="summary" id="detail">Aucune zone sélectionnée.</p><div class="actions"><button class="btn" id="reset">Réinitialiser les zones</button><button class="btn primary" id="copy">Copier la synthèse</button></div></section>
+</div>
+<section class="panel" style="margin-top:14px"><h2>3 · Sélectionner les zones atteintes</h2><p class="summary" style="margin-top:-5px">Touchez une zone pour l’ajouter ou la retirer. Les pourcentages sont ceux de chaque face du corps.</p>
+<div class="views">
+<div class="view"><h3>Vue antérieure</h3><div class="human">
+<button class="zone head" data-zone="headF">Tête / cou<small>4,5 %</small></button>
+<button class="zone armL" data-zone="armLF">Bras gauche<small>4,5 %</small></button>
+<button class="zone torso" data-zone="trunkF">Tronc antérieur<small>18 %</small></button>
+<button class="zone armR" data-zone="armRF">Bras droit<small>4,5 %</small></button>
+<button class="zone legL" data-zone="legLF">Jambe gauche<small>9 %</small></button>
+<button class="zone perineum" data-zone="perineum">Périnée<small>1 %</small></button>
+<button class="zone legR" data-zone="legRF">Jambe droite<small>9 %</small></button>
+</div><p class="legend">Face avant</p></div>
+<div class="view"><h3>Vue postérieure</h3><div class="human">
+<button class="zone head" data-zone="headB">Tête / cou<small>4,5 %</small></button>
+<button class="zone armL" data-zone="armLB">Bras gauche<small>4,5 %</small></button>
+<button class="zone torso" data-zone="trunkB">Tronc postérieur<small>18 %</small></button>
+<button class="zone armR" data-zone="armRB">Bras droit<small>4,5 %</small></button>
+<button class="zone legL" data-zone="legLB">Jambe gauche<small>9 %</small></button>
+<button class="zone perineum" data-zone="backPelvis">Bassin postérieur<small>—</small></button>
+<button class="zone legR" data-zone="legRB">Jambe droite<small>9 %</small></button>
+</div><p class="legend">Face arrière · bassin non compté séparément</p></div>
+</div></section>
+<section class="panel" style="margin-top:14px"><h2>4 · Points de vigilance</h2><ul class="summary"><li>Ne comptabiliser que les brûlures du 2ᵉ et du 3ᵉ degré dans l’estimation de la SCB ; une simple rougeur (1er degré) n’est pas incluse.</li><li>Les zones partielles ne peuvent pas être évaluées précisément avec cette sélection globale : l’estimation peut surestimer la surface.</li><li>Le poids saisi est informatif uniquement : aucun volume de remplissage ni traitement n’est calculé par cette version.</li><li>Confirmer l’évaluation et la conduite à tenir selon les protocoles et l’avis médical.</li></ul></section>
+<p class="footer">Prototype RUEI 28 CIE · Version initiale. La sélection des zones et la somme sont réalisées localement sur l’appareil ; aucune donnée patient n’est envoyée.</p>
+</main>
+<script>
+const values={headF:4.5,headB:4.5,armLF:4.5,armRF:4.5,armLB:4.5,armRB:4.5,trunkF:18,trunkB:18,legLF:9,legRF:9,legLB:9,legRB:9,perineum:1,backPelvis:0};
+const labels={headF:"Tête/cou avant",headB:"Tête/cou arrière",armLF:"Bras gauche avant",armRF:"Bras droit avant",armLB:"Bras gauche arrière",armRB:"Bras droit arrière",trunkF:"Tronc antérieur",trunkB:"Tronc postérieur",legLF:"Jambe gauche avant",legRF:"Jambe droite avant",legLB:"Jambe gauche arrière",legRB:"Jambe droite arrière",perineum:"Périnée"};
+const selected=new Set();
+const age=document.getElementById("age"), total=document.getElementById("total"), detail=document.getElementById("detail"), ageNote=document.getElementById("ageNote");
+function update(){let sum=[...selected].reduce((n,k)=>n+values[k],0);total.innerHTML=sum.toLocaleString("fr-FR",{maximumFractionDigits:1})+' <span>%</span>';detail.textContent=selected.size?[...selected].map(k=>labels[k]).join(" · "):"Aucune zone sélectionnée.";document.querySelectorAll("[data-zone]").forEach(b=>b.classList.toggle("on",selected.has(b.dataset.zone)));let a=age.value===""?null:Number(age.value);ageNote.textContent=a===null?"Renseigner l’âge pour afficher l’avertissement adapté.":a<15?"Âge inférieur à 15 ans : la règle de Wallace n’est pas adaptée comme estimation pédiatrique. Résultat indicatif non interprétable ; utiliser une méthode pédiatrique validée.":"Adulte : estimation globale selon la règle de Wallace. Vérifier les surfaces réellement atteintes et le degré de brûlure.";}
+document.querySelectorAll("[data-zone]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.zone;if(selected.has(k))selected.delete(k);else if(values[k]>0)selected.add(k);update();}));
+age.addEventListener("input",update);document.getElementById("reset").addEventListener("click",()=>{selected.clear();update();});
+document.getElementById("copy").addEventListener("click",async()=>{let a=age.value||"non renseigné",w=document.getElementById("weight").value||"non renseigné";let sum=[...selected].reduce((n,k)=>n+values[k],0);let text="Évaluation indicative des brûlures — RUEI 28 CIE\nÂge : "+a+" ans\nPoids : "+w+" kg\nSCB estimée (Wallace) : "+sum.toLocaleString("fr-FR")+" %\nZones : "+([...selected].map(k=>labels[k]).join(", ")||"aucune")+"\nAttention : estimation pédagogique, à confirmer selon protocoles médicaux. Non adaptée à l’évaluation pédiatrique.";try{await navigator.clipboard.writeText(text);document.getElementById("copy").textContent="Synthèse copiée ✓";setTimeout(()=>document.getElementById("copy").textContent="Copier la synthèse",1800)}catch(e){alert(text)}});
+update();
+</script></body></html>
