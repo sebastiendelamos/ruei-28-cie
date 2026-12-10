@@ -12,6 +12,8 @@ theme:
     - search.highlight
 plugins:
   - search
+extra_css:
+  - stylesheets/extra.css
 nav:
   - Accueil: index.md
   - Carnet Chef d’agrès VSAV:
