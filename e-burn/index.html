@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101820"><title>E-Burn | RUEI 28 CIE</title>
+<style>
+:root{color-scheme:dark;--bg:#101820;--panel:#1b2833;--line:#344552;--text:#f4f7f9;--muted:#a9bac6;--accent:#f0a43a;--red:#e46b58;--green:#73c7a2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px max(18px,calc((100vw - 980px)/2));background:#16232d;border-bottom:1px solid var(--line)}
+header small{color:var(--accent);font-weight:700;letter-spacing:.12em}h1{font-size:clamp(25px,5vw,36px);margin:5px 0}header p{margin:0;color:var(--muted)}
+main{max-width:980px;margin:auto;padding:18px;display:grid;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h2{font-size:20px;margin:0 0 12px}.muted{color:var(--muted);font-size:14px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+label{display:block;color:var(--muted);font-size:14px;margin-bottom:5px}
+input[type=number]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#111b23;color:var(--text);font:inherit}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.part{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid var(--line);border-radius:11px;background:#14212a}
+.part span{font-size:14px}.part strong{color:var(--accent);white-space:nowrap}
+.part input{width:20px;height:20px;accent-color:var(--accent)}
+.check{display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--text)}.check input{width:20px;height:20px;accent-color:var(--accent)}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.metric{padding:15px;background:#111b23;border:1px solid var(--line);border-radius:12px}.metric small{display:block;color:var(--muted)}.metric b{font-size:28px}
+.warning{border-left:4px solid var(--accent);padding:11px 13px;background:#332819;border-radius:8px;color:#ffe1b3;font-size:14px}
+button{border:0;border-radius:10px;padding:12px 16px;background:var(--accent);color:#171717;font-weight:700;font-size:15px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}button.secondary{background:#344552;color:white}
+footer{max-width:980px;margin:auto;padding:0 18px 26px;color:var(--muted);font-size:12px}
+.hidden{display:none!important}
+</style></head>
+<body>
+<header><small>RUEI 28 CIE · OUTILS DIVERS</small><h1>E-Burn</h1><p>Estimation de la surface corporelle brûlée — règle des 9 de Wallace</p></header>
+<main>
+<section class="card"><h2>1. Patient</h2><div class="fields">
+<div><label for="age">Âge (ans)</label><input id="age" type="number" min="0" max="120" placeholder="Âge"></div>
+<div><label for="weight">Poids (kg) — facultatif</label><input id="weight" type="number" min="1" max="400" step=".1" placeholder="Poids"></div>
+</div><p class="muted">La règle de Wallace présentée ici correspond aux proportions adultes. Ne pas l'utiliser comme estimation pédiatrique.</p></section>
+<section class="card"><h2>2. Zones atteintes</h2><p class="muted">Coche uniquement les régions effectivement brûlées. La valeur de chaque région est ajoutée une seule fois, même si plusieurs petites zones de cette région sont atteintes. Ne pas comptabiliser un simple érythème.</p>
+<div class="parts" id="regions">
+<label class="part"><span>Tête et cou (total)</span><strong>9 %</strong><input type="checkbox" data-pct="9"></label>
+<label class="part"><span>Bras droit (total)</span><strong>9 %</strong><input type="checkbox" data-pct="9"></label>
+<label class="part"><span>Bras gauche (total)</span><strong>9 %</strong><input type="checkbox" data-pct="9"></label>
+<label class="part"><span>Tronc antérieur</span><strong>18 %</strong><input type="checkbox" data-pct="18"></label>
+<label class="part"><span>Tronc postérieur</span><strong>18 %</strong><input type="checkbox" data-pct="18"></label>
+<label class="part"><span>Jambe droite (total)</span><strong>18 %</strong><input type="checkbox" data-pct="18"></label>
+<label class="part"><span>Jambe gauche (total)</span><strong>18 %</strong><input type="checkbox" data-pct="18"></label>
+<label class="part"><span>Périnée</span><strong>1 %</strong><input type="checkbox" data-pct="1"></label>
+</div>
+<p class="muted">Pour une atteinte partielle d'une région, cette version ne permet pas encore de saisir une fraction de la surface : ne coche pas toute la région si elle n'est que partiellement atteinte.</p>
+</section>
+<section class="card"><h2>3. Résultats</h2><div class="results">
+<div class="metric"><small>Surface cochée</small><b id="tbsa">0 %</b></div>
+<div class="metric"><small>Score de Baux classique*</small><b id="baux">—</b></div>
+<div class="metric"><small>Score de Baux révisé*</small><b id="rbaux">—</b></div>
+</div>
+<label class="check"><input id="inhalation" type="checkbox"> Suspicion/diagnostic d'inhalation de fumées (à confirmer cliniquement)</label>
+<div id="agewarning" class="warning hidden" style="margin-top:12px">Attention : la règle des 9 de Wallace adulte n'est pas adaptée à l'enfant. Aucun score de Baux n'est affiché ici pour cet âge.</div>
+<p class="muted">* Baux classique = âge + SCB (%). Baux révisé = âge + SCB + 17 si inhalation de fumées. Scores descriptifs historiques, non destinés à prédire seuls le pronostic individuel ni à guider la prise en charge.</p>
+</section>
+<section class="card"><h2>À retenir</h2><div class="warning">Prototype d'aide-mémoire non validé médicalement. Le calcul de Wallace par régions entières surestime ou sous-estime une brûlure partielle. Pour une évaluation clinique, utiliser la méthode adaptée à l'âge (notamment Lund et Browder chez l'enfant), les protocoles en vigueur et l'avis médical. Aucun calcul de remplissage liquidien n'est fourni par cette version.</div>
+<div class="actions"><button id="copy">Copier la synthèse</button><button class="secondary" id="reset">Réinitialiser</button></div><p id="status" class="muted" aria-live="polite"></p></section>
+</main><footer>Version prototype · Ne remplace pas les protocoles opérationnels, l'évaluation médicale ni la régulation.</footer>
+<script>
+const boxes=[...document.querySelectorAll('[data-pct]')],age=document.getElementById('age'),inh=document.getElementById('inhalation');
+function update(){const pct=boxes.reduce((s,b)=>s+(b.checked?Number(b.dataset.pct):0),0),a=age.value===''?null:Number(age.value),child=a!==null&&a<15;
+document.getElementById('tbsa').textContent=pct+' %';
+document.getElementById('agewarning').classList.toggle('hidden',!child);
+document.getElementById('baux').textContent=child||a===null?'—':String(a+pct);
+document.getElementById('rbaux').textContent=child||a===null?'—':String(a+pct+(inh.checked?17:0));
+}
+boxes.forEach(b=>b.addEventListener('change',update));age.addEventListener('input',update);inh.addEventListener('change',update);
+document.getElementById('reset').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);age.value='';document.getElementById('weight').value='';inh.checked=false;update();document.getElementById('status').textContent='Formulaire réinitialisé.'});
+document.getElementById('copy').addEventListener('click',async()=>{const p=document.getElementById('tbsa').textContent,b=document.getElementById('baux').textContent,r=document.getElementById('rbaux').textContent,selected=boxes.filter(x=>x.checked).map(x=>x.parentElement.querySelector('span').textContent).join(', ')||'Aucune';const s='E-Burn — prototype\nÂge : '+(age.value||'non renseigné')+' ans\nPoids : '+(document.getElementById('weight').value||'non renseigné')+' kg\nZones cochées : '+selected+'\nSCB estimée (Wallace) : '+p+'\nScore de Baux : '+b+'\nBaux révisé : '+r+'\nInhalation cochée : '+(inh.checked?'oui':'non')+'\nRésultat indicatif, non validé médicalement.';try{await navigator.clipboard.writeText(s);document.getElementById('status').textContent='Synthèse copiée.'}catch(e){document.getElementById('status').textContent=s}});
+update();
+</script></body></html>
